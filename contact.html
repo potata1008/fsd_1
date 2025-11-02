@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoCart - Contact Us</title>
+
+  <!-- Configure Tailwind to use class-based dark mode BEFORE loading CDN -->
+  <script>
+    window.tailwindConfig = {
+      darkMode: 'class', // IMPORTANT: use class strategy so toggling html.classList works
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+
+  <!-- Tailwind CDN (reads window.tailwindConfig) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">NeoCart</h1>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex space-x-6">
+      <li><a href="index.html" class="hover:text-blue-600 dark:hover:text-blue-400">Home</a></li>
+      <li><a href="checkout.html" class="hover:text-blue-600 dark:hover:text-blue-400">Checkout</a></li>
+      <li><a href="profile.html" class="hover:text-blue-600 dark:hover:text-blue-400">Profile</a></li>
+      <li><a href="contact.html" class="hover:text-blue-600 dark:hover:text-blue-400">Contact</a></li>
+      <li><a href="login.html" class="hover:text-blue-600 dark:hover:text-blue-400">Login</a></li>
+    </ul>
+
+    <!-- Right side: theme toggle + mobile menu button -->
+    <div class="flex items-center space-x-2">
+      <!-- THEME TOGGLE - keep the id unique and same across pages -->
+      <button id="theme-toggle" aria-label="Toggle dark mode"
+        class="p-2 border rounded-md text-sm bg-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        🌙 Dark Mode
+      </button>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button id="menu-btn" aria-label="Toggle menu" class="md:hidden p-2 border rounded-lg focus:outline-none">
+        ☰
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="hidden bg-white dark:bg-gray-800 md:hidden p-4">
+    <a href="index.html" class="block py-2 hover:text-blue-600 dark:hover:text-blue-400">Home</a>
+    <a href="checkout.html" class="block py-2 hover:text-blue-600 dark:hover:text-blue-400">Checkout</a>
+    <a href="profile.html" class="block py-2 hover:text-blue-600 dark:hover:text-blue-400">Profile</a>
+    <a href="contact.html" class="block py-2 hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+    <a href="login.html" class="block py-2 hover:text-blue-600 dark:hover:text-blue-400">Login</a>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="flex-grow max-w-3xl mx-auto mt-10 bg-white dark:bg-gray-800 p-8 rounded-lg shadow transition-all">
+    <h2 class="text-3xl font-bold text-center mb-6 text-blue-600 dark:text-blue-400">Contact Us</h2>
+
+    <form>
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Full Name</label>
+        <input type="text" placeholder="Enter your name"
+          class="border dark:border-gray-700 w-full p-2 rounded focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Email</label>
+        <input type="email" placeholder="Enter your email"
+          class="border dark:border-gray-700 w-full p-2 rounded focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
+      </div>
+
+      <div class="mb-4">
+        <label class="block font-semibold mb-2">Message</label>
+        <textarea placeholder="Your message..." rows="4"
+          class="border dark:border-gray-700 w-full p-2 rounded focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100"></textarea>
+      </div>
+
+      <button type="submit"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded transition w-full">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 dark:bg-gray-950 text-white text-center p-4 mt-10">
+    © 2025 NeoCart | All rights reserved.
+  </footer>
+
+  <!-- SCRIPTS (placed at bottom so elements exist) -->
+  <script>
+    // ---------------------------
+    // Mobile Menu Toggle (safe lookup)
+    // ---------------------------
+    (function () {
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+    })();
+
+    // ---------------------------
+    // Dark Mode Toggle
+    // ---------------------------
+    (function () {
+      const themeBtn = document.getElementById('theme-toggle');
+      const htmlEl = document.documentElement;
+
+      if (!themeBtn) return; // nothing to do if button missing
+
+      // Initialize: if localStorage says 'dark' OR html already has 'dark' class, set UI accordingly
+      const stored = localStorage.getItem('theme');
+
+      if (stored === 'dark') {
+        htmlEl.classList.add('dark');
+        themeBtn.textContent = '☀️ Light Mode';
+      } else if (stored === 'light') {
+        htmlEl.classList.remove('dark');
+        themeBtn.textContent = '🌙 Dark Mode';
+      } else {
+        // No preference stored: reflect current html state (useful if other pages set it)
+        if (htmlEl.classList.contains('dark')) {
+          themeBtn.textContent = '☀️ Light Mode';
+        } else {
+          themeBtn.textContent = '🌙 Dark Mode';
+        }
+      }
+
+      // Toggle handler
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+
+        if (htmlEl.classList.contains('dark')) {
+          localStorage.setItem('theme', 'dark');
+          themeBtn.textContent = '☀️ Light Mode';
+        } else {
+          localStorage.setItem('theme', 'light');
+          themeBtn.textContent = '🌙 Dark Mode';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

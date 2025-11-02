@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoCart - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <!-- (Paste Navbar here) -->
+   <nav class="bg-white shadow-md p-4 flex justify-between items-center">
+  <h1 class="text-2xl font-bold text-blue-600">NeoCart</h1>
+  <ul class="hidden md:flex space-x-6">
+    <li><a href="index.html" class="hover:text-blue-600">Home</a></li>
+    <li><a href="checkout.html" class="hover:text-blue-600">Checkout</a></li>
+    <li><a href="profile.html" class="hover:text-blue-600">Profile</a></li>
+    <li><a href="login.html" class="hover:text-blue-600">Login</a></li>
+  </ul>
+  <button class="md:hidden p-2 border rounded-lg" id="menu-btn">☰</button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden bg-white md:hidden p-4">
+  <a href="index.html" class="block py-2 hover:text-blue-600">Home</a>
+  <a href="checkout.html" class="block py-2 hover:text-blue-600">Checkout</a>
+  <a href="profile.html" class="block py-2 hover:text-blue-600">Profile</a>
+  <a href="login.html" class="block py-2 hover:text-blue-600">Login</a>
+</div>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+</script>
+
+  <div class="flex justify-center items-center h-screen">
+    <form class="bg-white p-8 rounded-lg shadow-md w-80">
+      <h2 class="text-2xl font-bold mb-4 text-center text-blue-600">Login</h2>
+      <input type="email" placeholder="Email" class="border w-full p-2 rounded mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <input type="password" placeholder="Password" class="border w-full p-2 rounded mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button class="bg-blue-600 w-full text-white p-2 rounded hover:bg-blue-700">Sign In</button>
+      <p class="text-sm text-gray-600 mt-3 text-center">Don’t have an account? <a href="#" class="text-blue-500">Register</a></p>
+    </form>
+  </div>
+
+</body>
+</html>
